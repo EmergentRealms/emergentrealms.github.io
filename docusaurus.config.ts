@@ -105,7 +105,7 @@ const config: Config = {
         { to: '/blog', label: 'Devlog', position: 'left' },
         { to: '/docs', label: 'Docs', position: 'left' },
         { to: '/docs/toolkits', label: 'Godot Toolkits', position: 'left' },
-        { href: 'https://discord.gg/2Rj5EVrP9e', label: 'Join Discord', position: 'right' },
+        { href: 'https://discord.gg/HJ38fSh7vx', label: 'Discord', position: 'right' },
       ],
     },
     footer: {
