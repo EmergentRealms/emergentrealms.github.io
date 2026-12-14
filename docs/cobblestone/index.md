@@ -14,7 +14,7 @@ keywords:
 
 # Cobblestone Legacy
 
-![Godot 4.4 procedural city tileset for Cobblestone Legacy RPG](/img/CobblestoneLegacy.png)
+![Godot 4.4 procedural city tileset for Cobblestone Legacy RPG](/img/CobblestoneLegacy.jpg)
 
 
 # Welcome to *Cobblestone Legacy*

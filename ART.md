@@ -81,7 +81,7 @@ Each game has one hero image. It appears on the game's card (home page and `/gam
 | Slot | Path | Size | Notes |
 | --- | --- | --- | --- |
 | EMCON Alpha hero | `static/img/games/emcon-alpha/hero.jpg` | 1920 x 1080 (16:9) | Current file is 1232 x 706 key art. |
-| Cobblestone Legacy hero | `static/img/games/cobblestone-legacy/hero.jpg` | 1920 x 1080 (16:9) | Current file is 1536 x 1024, a copy of `static/img/CobblestoneLegacy.png`. |
+| Cobblestone Legacy hero | `static/img/games/cobblestone-legacy/hero.jpg` | 1920 x 1080 (16:9) | Current file is 1920 x 1278 (3:2, cropped from the centre), the owner's key art of 2026-12-14. |
 
 The image is cropped to 16:9 from its centre, so a file of another shape still works but loses its edges. Keep titles and faces inside the middle 80 percent. On a card the image is shown about 600 px wide; on the game page about 700 px wide.
 
@@ -104,4 +104,4 @@ A square image, 800 x 800, would suit both slots better than the current shapes.
 
 ### Docs
 
-`static/img/CobblestoneLegacy.png` (1536 x 1024) is shown at the top of the Cobblestone Legacy overview doc and on the docs home card. The pictures in `static/img/dataviz/` are screenshots that belong to the toolkit docs and are not part of this brief.
+`static/img/CobblestoneLegacy.jpg` (1536 x 1023) is shown at the top of the Cobblestone Legacy overview doc and on the docs home card. The pictures in `static/img/dataviz/` are screenshots that belong to the toolkit docs and are not part of this brief.
