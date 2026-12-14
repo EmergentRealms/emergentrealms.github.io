@@ -27,8 +27,9 @@ export default function DataWizLanding(): JSX.Element {
 
   return (
     <>
-      <header className={styles.hero}>
+      <header className={`er-band ${styles.hero}`}>
         <div className={clsx('container', styles.heroContent)}>
+          <img className="er-band__crest" src="/img/brand/crest-512.png" alt="Emergent Realms crest" width={72} height={72} />
           <span className="badge badge--primary">Godot Toolkit</span>
           <h1>Godot DataWizard SQLite Toolkit</h1>
           <p>

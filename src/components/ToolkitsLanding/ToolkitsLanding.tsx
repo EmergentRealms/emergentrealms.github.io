@@ -52,8 +52,9 @@ export default function ToolkitsLanding(): JSX.Element {
   return (
     <>
       {/* HERO */}
-      <header className={styles.hero}>
+      <header className={`er-band ${styles.hero}`}>
         <div className={styles.heroContent}>
+          <img className="er-band__crest" src="/img/brand/crest-512.png" alt="Emergent Realms crest" width={72} height={72} />
           <span className="badge badge--primary">Toolkits &amp; Assets</span>
           <h1>High-quality Godot GDExtensions, built for real games.</h1>
           <p className={styles.lede}>
@@ -66,7 +67,7 @@ export default function ToolkitsLanding(): JSX.Element {
             <Link className="button button--primary button--lg" to="/docs/cobblestone/overview">
               See what we’re building
             </Link>
-            <a className="button button--secondary button--lg" href="https://discord.gg/2Rj5EVrP9e">
+            <a className="button button--secondary button--lg" href="https://discord.gg/HJ38fSh7vx">
               Join our Discord
             </a>
           </div>
