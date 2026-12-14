@@ -46,7 +46,7 @@ const config: Config = {
 
   future: { v4: true },
 
-  url: 'https://docs.emergent-realms.com',
+  url: 'https://emergent-realms.com',
   baseUrl: '/',
 
   organizationName: 'EmergentRealms',
