@@ -1,12 +1,6 @@
 .hero {
   padding: 4rem 0 3rem;
-  background: linear-gradient(140deg, rgba(73, 108, 255, 0.2), rgba(25, 31, 64, 0.6));
-  border-bottom: 1px solid var(--ifm-color-emphasis-200);
   margin-bottom: 2rem;
-}
-
-:global(html[data-theme='dark']) .hero {
-  background: linear-gradient(140deg, rgba(73, 108, 255, 0.35), rgba(18, 19, 43, 0.9));
 }
 
 .heroContent {
@@ -24,11 +18,6 @@
 .heroContent p {
   max-width: 640px;
   font-size: 1.1rem;
-  color: var(--ifm-color-emphasis-700);
-}
-
-:global(html[data-theme='dark']) .heroContent p {
-  color: var(--ifm-color-emphasis-500);
 }
 
 .intro {
@@ -56,19 +45,9 @@
   flex-direction: column;
   background: var(--ifm-card-background-color);
   border: 1px solid var(--ifm-color-emphasis-200);
-  border-radius: 16px;
+  border-radius: 4px;
   overflow: hidden;
-  box-shadow: 0 20px 32px rgba(15, 23, 42, 0.08);
-  transition: transform 180ms ease, box-shadow 180ms ease;
-}
-
-:global(html[data-theme='dark']) .card {
-  box-shadow: 0 18px 30px rgba(2, 6, 23, 0.45);
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 26px 40px rgba(15, 23, 42, 0.12);
+  transition: border-color 120ms ease;
 }
 
 .cardImage {

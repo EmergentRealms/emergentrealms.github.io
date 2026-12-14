@@ -1,109 +1,536 @@
 /* -----------------------------------------------------------
-   Cobblestone Legacy — clean stone/dark theme
-   Accent: brass/amber on charcoal
-   Body font: Inter; Headings: Cinzel (subtle fantasy flavor)
+   Emergent Realms: brand theme
+   Style guide: ART.md (brand section).
+
+   Colours   deep slate charcoal #1E242E, antique gold #C9A46B,
+             reading canvas #FAFAFA (light mode).
+   Type      Cinzel for display headings, Inter for body.
+             Both self-hosted, loaded in src/clientModules/fonts.ts.
+   Frame     navbar and footer are charcoal in both colour modes.
+   Games     each game brings one accent and one surface colour,
+             used on its card and page hero only (src/data/games.ts).
 ----------------------------------------------------------- */
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;600;700&display=swap');
-
+/* ---------- Brand tokens ---------- */
 :root {
-  /* Brand accent (used for links, buttons, highlights) */
-  --ifm-color-primary: #c9a46b;           /* brass */
-  --ifm-color-primary-dark: #b8925a;
-  --ifm-color-primary-darker: #a5814c;
-  --ifm-color-primary-darkest: #89683a;
-  --ifm-color-primary-light: #d2b27f;
-  --ifm-color-primary-lighter: #dbbe92;
-  --ifm-color-primary-lightest: #ead8b8;
+  --er-charcoal: #1e242e;
+  --er-charcoal-deep: #171c24;   /* navbar, footer, code */
+  --er-charcoal-raised: #262d39; /* cards on charcoal */
+  --er-gold: #c9a46b;
+  --er-gold-bright: #ddbd8a;     /* hover on charcoal */
+  --er-gold-ink: #7a5a22;        /* gold as text on light canvas: 6.1:1 on #FAFAFA */
+  --er-bone: #e9e6df;            /* text on charcoal: 12.5:1 */
+  --er-ash: #a9b0bb;             /* secondary text on charcoal: 6.3:1 on raised */
+  --er-canvas: #fafafa;
+  --er-hero-overlay: rgba(30, 36, 46, 0.35);
 
-  /* Typography */
-  --ifm-font-family-base: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji';
-  --ifm-heading-font-family: 'Cinzel', serif;
-  --ifm-line-height-base: 1.7;
+  --er-font-display: 'Cinzel Variable', 'Cinzel', 'Times New Roman', serif;
+  --er-font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Semantic tokens, light mode */
+  --er-text: #1e242e;
+  --er-text-muted: #4a5261;                 /* 7.5:1 on canvas */
+  --er-accent-text: var(--er-gold-ink);
+  --er-surface: #ffffff;
+  --er-rule: rgba(30, 36, 46, 0.14);
+  --er-rule-gold: rgba(122, 90, 34, 0.45);
+}
+
+[data-theme='dark'] {
+  --er-text: var(--er-bone);
+  --er-text-muted: var(--er-ash);
+  --er-accent-text: var(--er-gold);
+  --er-surface: var(--er-charcoal-raised);
+  --er-rule: rgba(233, 230, 223, 0.12);
+  --er-rule-gold: rgba(201, 164, 107, 0.4);
+}
+
+/* ---------- Infima variables, light mode ---------- */
+:root {
+  --ifm-color-primary: #7a5a22;
+  --ifm-color-primary-dark: #6e511f;
+  --ifm-color-primary-darker: #684d1d;
+  --ifm-color-primary-darkest: #553f18;
+  --ifm-color-primary-light: #866325;
+  --ifm-color-primary-lighter: #8c6727;
+  --ifm-color-primary-lightest: #a2772d;
+
+  --ifm-font-family-base: var(--er-font-body);
+  --ifm-heading-font-family: var(--er-font-body);
+  --ifm-heading-font-weight: 650;
+  --ifm-font-color-base: var(--er-text);
+  --ifm-heading-color: var(--er-text);
+  --ifm-line-height-base: 1.65;
   --ifm-code-font-size: 90%;
 
-  /* Light mode (clean paper, no parchment) */
-  --ifm-background-color: #fafafa;
+  --ifm-background-color: var(--er-canvas);
   --ifm-background-surface-color: #ffffff;
-  --ifm-navbar-background-color: #ffffff;
-  --ifm-footer-background-color: #0f1115;
+  --ifm-footer-background-color: var(--er-charcoal-deep);
 
-  /* Subtle UI tweaks */
-  --ifm-border-color: rgba(0,0,0,0.08);
-  --docusaurus-highlighted-code-line-bg: rgba(201,164,107,0.12);
+  --ifm-global-radius: 4px;
+  --ifm-button-border-radius: 3px;
+  --ifm-card-border-radius: 4px;
+  --ifm-code-border-radius: 3px;
+  --ifm-pre-border-radius: 4px;
+  --ifm-alert-border-radius: 4px;
+  --ifm-pagination-nav-border-radius: 4px;
+  --ifm-global-shadow-lw: none;
+  --ifm-global-shadow-md: none;
+  --ifm-global-shadow-tl: none;
+
+  --ifm-border-color: var(--er-rule);
+  --ifm-toc-border-color: var(--er-rule);
+  --ifm-hr-background-color: var(--er-rule);
+  --ifm-table-border-color: var(--er-rule);
+  --ifm-table-stripe-background: rgba(30, 36, 46, 0.03);
+  --ifm-code-background: rgba(30, 36, 46, 0.07);
+  --ifm-link-hover-color: var(--ifm-color-primary-darkest);
+  --ifm-menu-color: var(--er-text-muted);
+  --ifm-menu-color-background-active: rgba(122, 90, 34, 0.09);
+  --ifm-menu-color-background-hover: rgba(30, 36, 46, 0.05);
+  --ifm-toc-link-color: var(--er-text-muted);
+  --ifm-breadcrumb-border-radius: 3px;
+  --ifm-breadcrumb-item-background-active: rgba(122, 90, 34, 0.1);
+  --docusaurus-highlighted-code-line-bg: rgba(201, 164, 107, 0.2);
 }
 
-/* ---------- Dark mode (DEFAULT) ---------- */
+/* ---------- Infima variables, dark mode (default) ---------- */
 [data-theme='dark'] {
-  --ifm-background-color: #0f1115;        /* charcoal */
-  --ifm-background-surface-color: #151821; /* slightly raised surface */
-  --ifm-navbar-background-color: #0f1115;
-  --ifm-footer-background-color: #0b0d11;
+  --ifm-color-primary: #c9a46b;
+  --ifm-color-primary-dark: #c09554;
+  --ifm-color-primary-darker: #bc8e48;
+  --ifm-color-primary-darkest: #9f7537;
+  --ifm-color-primary-light: #d2b382;
+  --ifm-color-primary-lighter: #d6ba8e;
+  --ifm-color-primary-lightest: #e4d0b1;
 
-  --ifm-color-emphasis-100: #e8eaf0;
-  --ifm-color-emphasis-200: #cfd4df;
-  --ifm-color-emphasis-300: #b6bfce;
+  --ifm-background-color: var(--er-charcoal);
+  --ifm-background-surface-color: var(--er-charcoal-raised);
+  --ifm-card-background-color: var(--er-charcoal-raised);
 
-  --ifm-border-color: rgba(255,255,255,0.08);
-  --docusaurus-highlighted-code-line-bg: rgba(201,164,107,0.14);
+  --ifm-color-emphasis-100: #2a313d;
+  --ifm-color-emphasis-200: #343c4a;
+  --ifm-color-emphasis-300: #465061;
+  --ifm-table-stripe-background: rgba(233, 230, 223, 0.03);
+  --ifm-code-background: rgba(233, 230, 223, 0.09);
+  --ifm-link-hover-color: var(--er-gold-bright);
+  --ifm-menu-color-background-active: rgba(201, 164, 107, 0.1);
+  --ifm-menu-color-background-hover: rgba(233, 230, 223, 0.05);
+  --ifm-breadcrumb-item-background-active: rgba(201, 164, 107, 0.12);
+  --docusaurus-highlighted-code-line-bg: rgba(201, 164, 107, 0.16);
 }
 
-/* ---------- Global polish ---------- */
+/* ---------- Type ---------- */
+/* Cinzel has capitals only. It carries the hero, section headings and page
+   titles; headings below h1 in docs and posts stay in Inter, where API names
+   and long technical headings need lower case to read. */
+.markdown > h1,
+.markdown > header > h1,
+.blog-wrapper article > header h1,
+.blog-wrapper article > header h2,
+.blog-wrapper main > header h1,
+.er-display {
+  font-family: var(--er-font-display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.markdown > h2 {
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--er-rule);
+}
+
+a {
+  text-underline-offset: 3px;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--er-gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Frame: navbar and footer, charcoal in both modes ---------- */
+.navbar,
+.navbar-sidebar,
+.footer {
+  --ifm-navbar-background-color: var(--er-charcoal-deep);
+  --ifm-navbar-link-color: var(--er-bone);
+  --ifm-navbar-link-hover-color: var(--er-gold);
+  --ifm-navbar-link-active-color: var(--er-gold);
+  --ifm-font-color-base: var(--er-bone);
+  --ifm-color-primary: var(--er-gold);
+  --ifm-menu-color: var(--er-bone);
+  --ifm-menu-color-active: var(--er-gold);
+  --ifm-menu-color-background-active: rgba(201, 164, 107, 0.1);
+  --ifm-menu-color-background-hover: rgba(233, 230, 223, 0.06);
+  --ifm-color-emphasis-200: #343c4a;
+  --ifm-color-emphasis-300: #465061;
+  --ifm-color-emphasis-600: var(--er-ash);
+  color: var(--er-bone);
+}
+
+.navbar {
+  box-shadow: none;
+  border-bottom: 1px solid rgba(201, 164, 107, 0.4);
+}
+
+.navbar__brand:hover {
+  text-decoration: none;
+}
+
+.navbar__logo {
+  height: 2.25rem;
+}
+
 .navbar__title {
-  font-family: var(--ifm-heading-font-family);
-  font-weight: 700;
+  font-family: var(--er-font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  color: var(--er-bone);
+}
+
+.navbar__link {
+  font-weight: 500;
+}
+
+.navbar__link:hover {
+  text-decoration: none;
+}
+
+.navbar__toggle,
+.navbar-sidebar__close,
+.navbar .clean-btn {
+  color: var(--er-bone);
+}
+
+.navbar-sidebar {
+  background: var(--er-charcoal-deep);
+}
+
+.navbar-sidebar__back {
+  background: rgba(233, 230, 223, 0.06);
+  color: var(--er-bone);
+}
+
+.footer {
+  --ifm-footer-background-color: var(--er-charcoal-deep);
+  --ifm-footer-link-color: var(--er-bone);
+  --ifm-footer-link-hover-color: var(--er-gold);
+  --ifm-footer-title-color: var(--er-gold);
+  border-top: 1px solid rgba(201, 164, 107, 0.4);
+  padding-top: 3rem;
+}
+
+.footer__title {
+  font-family: var(--er-font-display);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-size: 0.95rem;
+}
+
+.footer__copyright {
+  color: var(--er-ash);
+  font-size: 0.9rem;
+}
+
+/* ---------- Buttons: gold primary, outlined secondary ---------- */
+.button {
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.button:hover {
+  text-decoration: none;
+}
+
+.button.button--primary {
+  --ifm-button-background-color: var(--er-gold);
+  --ifm-button-border-color: var(--er-gold);
+  --ifm-button-color: var(--er-charcoal);   /* 6.7:1 */
+  color: var(--er-charcoal);
+}
+
+.button.button--primary:hover {
+  --ifm-button-background-color: var(--er-gold-bright);
+  --ifm-button-border-color: var(--er-gold-bright);
+  color: var(--er-charcoal);
+}
+
+.button.button--secondary {
+  --ifm-button-background-color: transparent;
+  --ifm-button-border-color: var(--er-rule-gold);
+  --ifm-button-color: var(--er-text);
+  color: var(--er-text);
+}
+
+.button.button--secondary:hover {
+  --ifm-button-background-color: rgba(201, 164, 107, 0.14);
+  --ifm-button-border-color: var(--er-accent-text);
+  color: var(--er-text);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--er-surface);
+  border: 1px solid var(--er-rule);
+  box-shadow: none;
+  transition: border-color 120ms ease;
+}
+
+a.card:hover,
+.card:hover {
+  border-color: var(--er-gold);
+  text-decoration: none;
+}
+
+.badge {
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.badge--primary {
+  background: var(--er-gold);
+  border-color: var(--er-gold);
+  color: var(--er-charcoal);
+}
+
+.badge--secondary {
+  background: transparent;
+  border-color: var(--er-rule-gold);
+  color: var(--er-text);
+}
+
+/* ---------- Admonitions ---------- */
+.theme-admonition.alert {
+  --ifm-alert-background-color: var(--er-surface);
+  --ifm-alert-background-color-highlight: transparent;
+  --ifm-alert-foreground-color: var(--er-text);
+  --ifm-alert-border-color: var(--er-text-muted);
+  --ifm-alert-border-left-width: 3px;
+  border: 1px solid var(--er-rule);
+  border-left: 3px solid var(--ifm-alert-border-color);
+  box-shadow: none;
+}
+
+.theme-admonition.alert--success { --ifm-alert-border-color: #5f9f7a; }
+.theme-admonition.alert--info { --ifm-alert-border-color: #6f93bd; }
+.theme-admonition.alert--warning { --ifm-alert-border-color: var(--er-gold); }
+.theme-admonition.alert--danger { --ifm-alert-border-color: #c96b6b; }
+
+.theme-admonition [class*='admonitionHeading'] {
+  font-family: var(--er-font-body);
   letter-spacing: 0.02em;
 }
 
-.markdown h1,
-.markdown h2,
-.markdown h3 {
-  font-family: var(--ifm-heading-font-family);
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  color: var(--ifm-color-primary);
+/* ---------- Docs: sidebar, table of contents, breadcrumbs, paging ---------- */
+.theme-doc-sidebar-container {
+  border-right: 1px solid var(--er-rule) !important;
 }
 
-/* Cards & surfaces a bit softer */
-.theme-doc-markdown .markdown,
-.card,
-.menu__list-item,
+.menu__link {
+  border-radius: 3px;
+  font-size: 0.95rem;
+}
+
+.menu__link:hover {
+  text-decoration: none;
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  box-shadow: inset 2px 0 0 var(--ifm-color-primary);
+  font-weight: 600;
+}
+
 .table-of-contents {
-  border-radius: 12px;
+  font-size: 0.85rem;
 }
 
-/* Buttons with a little presence */
-.button--primary {
-  border-radius: 10px;
-  box-shadow: 0 1px 0 rgba(0,0,0,0.12);
+.table-of-contents__link:hover {
+  text-decoration: none;
 }
 
+.table-of-contents__link--active {
+  font-weight: 600;
+}
+
+.pagination-nav__link {
+  border-color: var(--er-rule);
+  transition: border-color 120ms ease;
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--er-gold);
+  text-decoration: none;
+}
+
+.pagination-nav__label {
+  font-weight: 600;
+}
+
+.tabs__item {
+  border-radius: 3px 3px 0 0;
+}
+
+table thead tr {
+  border-bottom: 2px solid var(--er-rule-gold);
+}
+
+details.alert {
+  --ifm-alert-background-color: var(--er-surface);
+  --ifm-alert-border-color: var(--er-rule);
+  --ifm-alert-foreground-color: var(--er-text);
+  border: 1px solid var(--er-rule);
+}
+
+/* ---------- Code ---------- */
+.prism-code {
+  border: 1px solid var(--er-rule);
+}
+
+[data-theme='dark'] .prism-code,
+[data-theme='dark'] .theme-code-block {
+  --prism-background-color: var(--er-charcoal-deep) !important;
+  background-color: var(--er-charcoal-deep) !important;
+}
+
+[data-theme='light'] .prism-code,
+[data-theme='light'] .theme-code-block {
+  --prism-background-color: #f1f2f4 !important;
+  background-color: #f1f2f4 !important;
+}
+
+.theme-code-block {
+  box-shadow: none;
+}
+
+/* ---------- Devlog: list, posts, tags ---------- */
+.blog-wrapper article {
+  padding-bottom: 2rem;
+}
+
+.blog-wrapper article > header h2 {
+  font-size: 1.9rem;
+}
+
+.blog-wrapper article > header h2 a {
+  color: var(--er-text);
+}
+
+.blog-wrapper article > header h2 a:hover {
+  color: var(--er-accent-text);
+  text-decoration: none;
+}
+
+.blog-wrapper article + article,
+.blog-wrapper .margin-bottom--xl + .margin-bottom--xl {
+  border-top: 1px solid var(--er-rule-gold);
+  padding-top: 2.5rem;
+}
+
+.blog-wrapper .avatar__photo {
+  border: 1px solid var(--er-rule-gold);
+}
+
+.blog-wrapper aside nav [class*='sidebarItemTitle'] {
+  font-family: var(--er-font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+
+.blog-wrapper aside nav a[class*='sidebarItemLink'] {
+  color: var(--er-text-muted);
+}
+
+.blog-wrapper aside nav a[class*='sidebarItemLinkActive'],
+.blog-wrapper aside nav a[class*='sidebarItemLink']:hover {
+  color: var(--er-accent-text);
+  text-decoration: none;
+}
+
+a[class*='tag_'] {
+  border-radius: 3px;
+  border-color: var(--er-rule-gold);
+  color: var(--er-text);
+}
+
+a[class*='tag_']:hover {
+  border-color: var(--er-accent-text);
+  color: var(--er-accent-text);
+  text-decoration: none;
+}
+
+a[class*='tagRegular'],
+a[class*='tagWithCount'] {
+  border-radius: 3px;
+}
+
+/* ---------- Shared band: charcoal header strip with the crest ---------- */
+/* Used by the toolkit landing headers and the 404 page. Dark in both modes. */
+.er-band {
+  --ifm-font-color-base: var(--er-bone);
+  --ifm-heading-color: var(--er-bone);
+  --er-text: var(--er-bone);
+  --er-text-muted: var(--er-ash);
+  --er-accent-text: var(--er-gold);
+  --er-rule-gold: rgba(201, 164, 107, 0.4);
+  background: var(--er-charcoal-deep);
+  color: var(--er-bone);
+  border-bottom: 1px solid rgba(201, 164, 107, 0.4);
+}
+
+.er-band h1 {
+  font-family: var(--er-font-display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--er-bone);
+}
+
+.er-band.er-band h1 {
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  line-height: 1.2;
+}
+
+.er-band [class*='heroCtas'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.er-band p {
+  color: var(--er-ash);
+}
+
+.er-band strong {
+  color: var(--er-gold);
+}
+
+.er-band__crest {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* ---------- Existing page helpers (toolkit docs) ---------- */
 /* Center content inside full-width buttons */
 .button.button--block {
   display: flex;               /* override inline-flex quirks */
   align-items: center;
   justify-content: center;     /* centers the text horizontally */
   text-align: center;          /* safe fallback */
-}
-
-
-/* Footer: minimal, high contrast */
-.footer {
-  color: #dcdfe6;
-}
-
-/* Link style: subtle underline on hover for clarity */
-a {
-  text-underline-offset: 2px;
-}
-a:hover {
-  text-decoration: underline;
-}
-
-/* Code blocks: slightly tighter */
-.prism-code {
-  border-radius: 10px;
-  border: 1px solid var(--ifm-border-color);
 }
 
 

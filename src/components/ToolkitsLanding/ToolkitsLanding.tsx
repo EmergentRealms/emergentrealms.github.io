@@ -74,8 +74,9 @@ export default function ToolkitsLanding(): JSX.Element {
   return (
     <>
       {/* HERO */}
-      <header className={styles.hero}>
+      <header className={`er-band ${styles.hero}`}>
         <div className={styles.heroContent}>
+          <img className="er-band__crest" src="/img/brand/crest-512.png" alt="Emergent Realms crest" width={72} height={72} />
           <span className="badge badge--primary">Toolkits &amp; Assets</span>
           <h1>Godot GDExtensions, built for real games.</h1>
           <p className={styles.lede}>
