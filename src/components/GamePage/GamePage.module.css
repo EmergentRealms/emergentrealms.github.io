@@ -1,0 +1,153 @@
+/* The hero band is the game's own space: its surface colour, its accent,
+   its art. It is dark in both colour modes. Below it the page returns to
+   the studio frame. */
+.hero {
+  --game-accent: var(--er-gold);
+  --game-surface: var(--er-charcoal-deep);
+  background: var(--game-surface);
+  color: var(--er-bone);
+  border-bottom: 1px solid var(--game-accent);
+}
+
+.heroInner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 3.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.crumb {
+  margin: 0 0 0.9rem;
+  font-size: 0.95rem;
+}
+
+.crumb a,
+.crumb a:hover {
+  color: var(--er-ash);
+}
+
+.title {
+  margin: 0;
+  color: var(--er-bone);
+  font-family: var(--er-font-body);
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.08;
+}
+
+.title.titleDisplay {
+  font-family: var(--er-font-display);
+  font-weight: 600;
+}
+
+.kind {
+  margin: 0.7rem 0 0;
+  font-size: 1.15rem;
+  color: var(--er-ash);
+}
+
+.status {
+  margin: 1.3rem 0 0;
+  color: var(--game-accent);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.6rem 0 0;
+}
+
+.primary,
+.secondary {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  border-radius: 3px;
+  border: 1px solid var(--game-accent);
+  font-weight: 600;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.primary,
+.primary:hover {
+  background: var(--game-accent);
+  color: #0d1014;
+  text-decoration: none;
+}
+
+.primary:hover {
+  filter: brightness(1.1);
+}
+
+.secondary,
+.secondary:hover {
+  color: var(--er-bone);
+  text-decoration: none;
+}
+
+.secondary:hover {
+  background: color-mix(in srgb, var(--game-accent) 16%, transparent);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid var(--er-bone);
+  outline-offset: 2px;
+}
+
+/* Hero slot: any image is cropped to 16:9 from its centre. */
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid rgba(233, 230, 223, 0.14);
+  background: #000;
+}
+
+.prose {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 5rem;
+}
+
+.prose h2 {
+  margin: 2.75rem 0 1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--er-rule-gold);
+  font-family: var(--er-font-display);
+  font-weight: 600;
+  font-size: 1.45rem;
+  letter-spacing: 0.02em;
+}
+
+.prose li {
+  margin-bottom: 0.5rem;
+}
+
+.prose blockquote {
+  border-left: 2px solid var(--er-accent-text);
+  color: var(--er-text-muted);
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .heroInner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem 1.25rem 2.25rem;
+  }
+
+  .art {
+    order: -1;
+  }
+}

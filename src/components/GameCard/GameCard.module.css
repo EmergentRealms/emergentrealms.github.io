@@ -1,0 +1,124 @@
+/* A game card is dark in both colour modes and carries the game's own
+   surface and accent colour. The studio frame around it does not change. */
+.card {
+  --game-accent: var(--er-gold);
+  --game-surface: var(--er-charcoal-raised);
+  display: flex;
+  flex-direction: column;
+  background: var(--game-surface);
+  color: var(--er-bone);
+  border: 1px solid rgba(233, 230, 223, 0.14);
+  border-radius: 4px;
+  overflow: hidden;
+  transition: border-color 120ms ease;
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--game-accent);
+}
+
+/* Hero slot: any image is cropped to 16:9 from its centre. */
+.art {
+  display: block;
+  background: #000;
+  border-bottom: 1px solid var(--game-accent);
+}
+
+.art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.5rem 1.6rem 1.7rem;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--er-font-body);
+  font-size: 1.6rem;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.title.titleDisplay {
+  font-family: var(--er-font-display);
+  font-weight: 600;
+}
+
+.title a,
+.title a:hover {
+  color: var(--er-bone);
+  text-decoration: none;
+}
+
+.kind {
+  margin: 0.35rem 0 0;
+  color: var(--er-ash);
+}
+
+.status {
+  margin: 1rem 0 0;
+  color: var(--game-accent);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.summary {
+  margin: 0.8rem 0 1.5rem;
+  max-width: 62ch;
+  color: var(--er-bone);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+
+.primary,
+.secondary {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border-radius: 3px;
+  border: 1px solid var(--game-accent);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.primary,
+.primary:hover {
+  background: var(--game-accent);
+  color: #0d1014;
+  text-decoration: none;
+}
+
+.primary:hover {
+  filter: brightness(1.1);
+}
+
+.secondary,
+.secondary:hover {
+  color: var(--er-bone);
+  text-decoration: none;
+}
+
+.secondary:hover {
+  background: color-mix(in srgb, var(--game-accent) 16%, transparent);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible,
+.art:focus-visible {
+  outline: 2px solid var(--er-bone);
+  outline-offset: 2px;
+}
